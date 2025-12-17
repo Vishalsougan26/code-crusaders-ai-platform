@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Code Crusaders – Agentic AI Automotive Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+    }
+
+    header {
+      background: #020617;
+      padding: 16px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px;
+      background: #020617;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    nav button:hover {
+      background: #2563eb;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.4);
+    }
+
+    .alert {
+      color: #f87171;
+      font-weight: bold;
+    }
+
+    .success {
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #020617;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  Code Crusaders – Agentic AI Predictive Maintenance Platform
+</header>
+
+<nav>
+  <button onclick="showPage('monitor')">Vehicle Monitoring</button>
+  <button onclick="showPage('voice')">Voice AI Agent</button>
+  <button onclick="showPage('schedule')">Service Scheduling</button>
+  <button onclick="showPage('manufacturing')">Manufacturing RCA/CAPA</button>
+  <button onclick="showPage('ueba')">UEBA Security</button>
+</nav>
+
+<div class="container" id="app"></div>
+
+<footer>
+  EY Techathon 6.0 | Hero + Mahindra | Team Code Crusaders
+</footer>
+
+<script>
+  const vehicles = [
+    {
+      id: "MH12AB1234",
+      health: 82,
+      issue: "Engine vibration rising",
+      priority: "High"
+    },
+    {
+      id: "DL8CAF5678",
+      health: 64,
+      issue: "Battery degradation detected",
+      priority: "Medium"
+    }
+  ];
+
+  function showPage(page) {
+    const app = document.getElementById("app");
+
+    if (page === "monitor") {
+      app.innerHTML = `
+        <h2>Continuous Vehicle Monitoring</h2>
+        ${vehicles.map(v => `
+          <div class="card">
+            <p><b>Vehicle:</b> ${v.id}</p>
+            <p><b>Health Score:</b> ${v.health}%</p>
+            <p class="alert"><b>Alert:</b> ${v.issue}</p>
+            <p><b>Priority:</b> ${v.priority}</p>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    if (page === "voice") {
+      app.innerHTML = `
+        <h2>Voice-Based AI Customer Engagement</h2>
+        <div class="card">
+          <p>
+            “Hello! This is your AI vehicle assistant.  
+            We have detected a potential engine issue that may lead to breakdown.  
+            We recommend a service within the next 3 days.”
+          </p>
+          <button onclick="alert('Service booking initiated via voice agent')">
+            🎤 Speak / Confirm
+          </button>
+        </div>
+      `;
+    }
+
+    if (page === "schedule") {
+      app.innerHTML = `
+        <h2>Autonomous Service Scheduling</h2>
+        <div class="card">
+          <p><b>Available Service Slots:</b></p>
+          <ul>
+            <li>Tomorrow – 10:00 AM</li>
+            <li>Tomorrow – 4:00 PM</li>
+            <li>Day After – 11:30 AM</li>
+          </ul>
+          <button onclick="alert('Appointment confirmed automatically')">
+            Confirm Appointment
+          </button>
+        </div>
+      `;
+    }
+
+    if (page === "manufacturing") {
+      app.innerHTML = `
+        <h2>Manufacturing Feedback – RCA / CAPA</h2>
+        <div class="card">
+          <p><b>Recurring Defect:</b> Engine sensor overheating</p>
+          <p><b>Root Cause Analysis:</b> Heat-sensitive component batch</p>
+          <p><b>Corrective Action:</b> Improve thermal insulation</p>
+          <p><b>Preventive Action:</b> Supplier quality audit</p>
+          <p class="success">Insight shared with manufacturing team</p>
+        </div>
+      `;
+    }
+
+    if (page === "ueba") {
+      app.innerHTML = `
+        <h2>UEBA – AI Security & Compliance</h2>
+        <div class="card">
+          <p class="alert">⚠ Anomaly Detected</p>
+          <p>Scheduling Agent attempted unauthorized access to telematics data</p>
+          <p><b>Action Taken:</b> Access blocked & alert raised</p>
+          <p class="success">System operating securely</p>
+        </div>
+      `;
+    }
+  }
+
+  // Load default page
+  showPage("monitor");
+</script>
+
+</body>
+</html>
